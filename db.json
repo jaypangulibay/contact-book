@@ -1,0 +1,12 @@
+{
+  "users": [
+    {
+      "name": "charles stephen adio",
+      "email": "charlesstephenadio76@gmail.com",
+      "password": "$2a$10$GnqdcyCaJvrQ06lO/gg2MOam8eXg4mIwhXkqgUmd4pL6uxZctr5QW",
+      "createdAt": "2026-05-07T07:08:15.019Z",
+      "id": 1
+    }
+  ],
+  "contacts": []
+}

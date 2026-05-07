@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Book</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== AUTH SECTION ===== -->
+  <div id="auth-section" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <span class="logo-icon">📒</span>
+        <h1>Contact Book</h1>
+        <p>Manage your contacts securely</p>
+      </div>
+
+      <!-- Tab Switcher -->
+      <div class="auth-tabs">
+        <button class="tab-btn active" id="tab-login" onclick="showTab('login')">Login</button>
+        <button class="tab-btn" id="tab-register" onclick="showTab('register')">Sign Up</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" placeholder="••••••••" required />
+        </div>
+        <div id="login-error" class="form-error hidden"></div>
+        <button type="submit" class="btn btn-primary btn-full" id="login-btn">
+          <span class="btn-text">Login</span>
+          <span class="btn-loader hidden">Loading…</span>
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="auth-form hidden" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label for="reg-name">Full Name</label>
+          <input type="text" id="reg-name" placeholder="John Doe" required />
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Email</label>
+          <input type="email" id="reg-email" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Password</label>
+          <input type="password" id="reg-password" placeholder="Min. 6 characters" required />
+        </div>
+        <div id="register-error" class="form-error hidden"></div>
+        <button type="submit" class="btn btn-primary btn-full" id="register-btn">
+          <span class="btn-text">Create Account</span>
+          <span class="btn-loader hidden">Loading…</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== APP SECTION ===== -->
+  <div id="app-section" class="app-wrapper hidden">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="logo-icon">📒</span>
+        <span class="sidebar-title">Contact Book</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-btn active" onclick="showView('contacts')">
+          <span class="nav-icon">👥</span> Contacts
+        </button>
+        <button class="nav-btn" onclick="showView('profile')">
+          <span class="nav-icon">👤</span> Profile
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <span class="user-avatar" id="sidebar-avatar">J</span>
+          <div>
+            <div class="user-name" id="sidebar-name">User</div>
+            <div class="user-email" id="sidebar-email">user@email.com</div>
+          </div>
+        </div>
+        <button class="btn btn-logout" onclick="handleLogout()">Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- Contacts View -->
+      <div id="view-contacts" class="view active">
+        <div class="view-header">
+          <div>
+            <h2>My Contacts</h2>
+            <p class="view-subtitle" id="contact-count">0 contacts</p>
+          </div>
+          <button class="btn btn-primary" onclick="openModal('add')">+ Add Contact</button>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-bar">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Search by name, phone, or email…"
+            oninput="handleSearch(this.value)"
+          />
+          <button class="search-clear hidden" id="search-clear" onclick="clearSearch()">✕</button>
+        </div>
+
+        <!-- Contact List -->
+        <div id="contact-list" class="contact-list">
+          <div class="empty-state" id="empty-state">
+            <span class="empty-icon">📭</span>
+            <p>No contacts yet. Add your first one!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile View -->
+      <div id="view-profile" class="view hidden">
+        <div class="view-header">
+          <h2>My Profile</h2>
+        </div>
+        <div class="profile-card">
+          <div class="profile-avatar" id="profile-avatar">J</div>
+          <div class="profile-info">
+            <h3 id="profile-name">User</h3>
+            <p id="profile-email">user@email.com</p>
+            <p class="profile-since" id="profile-since">Member since —</p>
+          </div>
+        </div>
+
+        <form class="profile-form" onsubmit="handleUpdateProfile(event)">
+          <h3 class="section-title">Update Profile</h3>
+          <div class="form-group">
+            <label for="profile-name-input">Full Name</label>
+            <input type="text" id="profile-name-input" placeholder="Your name" />
+          </div>
+          <h3 class="section-title">Change Password</h3>
+          <div class="form-group">
+            <label for="current-password">Current Password</label>
+            <input type="password" id="current-password" placeholder="Current password" />
+          </div>
+          <div class="form-group">
+            <label for="new-password">New Password</label>
+            <input type="password" id="new-password" placeholder="New password (min. 6 chars)" />
+          </div>
+          <div id="profile-error" class="form-error hidden"></div>
+          <div id="profile-success" class="form-success hidden"></div>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </form>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ===== CONTACT MODAL ===== -->
+  <div id="contact-modal" class="modal-overlay hidden" onclick="closeModalOnOverlay(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Add Contact</h3>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <form id="contact-form" onsubmit="handleContactSubmit(event)">
+        <div class="form-group">
+          <label for="c-name">Name <span class="required">*</span></label>
+          <input type="text" id="c-name" placeholder="Full name" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="c-phone">Phone</label>
+            <input type="tel" id="c-phone" placeholder="+1 234 567 8900" />
+          </div>
+          <div class="form-group">
+            <label for="c-email">Email</label>
+            <input type="email" id="c-email" placeholder="contact@email.com" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="c-address">Address</label>
+          <input type="text" id="c-address" placeholder="123 Main St, City" />
+        </div>
+        <div class="form-group">
+          <label for="c-notes">Notes</label>
+          <textarea id="c-notes" placeholder="Any additional notes…" rows="3"></textarea>
+        </div>
+        <div id="modal-error" class="form-error hidden"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="modal-submit-btn">Save Contact</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== DELETE CONFIRM MODAL ===== -->
+  <div id="delete-modal" class="modal-overlay hidden" onclick="closeDeleteModalOnOverlay(event)">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>Delete Contact</h3>
+        <button class="modal-close" onclick="closeDeleteModal()">✕</button>
+      </div>
+      <p class="delete-message">Are you sure you want to delete <strong id="delete-contact-name"></strong>? This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeDeleteModal()">Cancel</button>
+        <button class="btn btn-danger" onclick="confirmDelete()">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
